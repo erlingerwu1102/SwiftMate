@@ -4,14 +4,17 @@
     
     <div class="login-card">
       <div class="brand-header">
+        <button class="lang-toggle" @click="toggleLang" :title="t('layout.langTitle')">
+          {{ lang === 'en' ? 'EN' : '中文' }}
+        </button>
         <div class="logo-circle"></div>
-        <h1>SWIFTMATE <span class="tag">PRO</span></h1>
-        <p>Industrial Control System</p>
+        <h1>NimbleLink <span class="tag">PRO</span></h1>
+        <p>{{ t('login.title') }}</p>
       </div>
 
       <form @submit.prevent="handleLogin" class="login-form">
         <div class="input-group">
-          <label>OPERATOR ID</label>
+          <label>{{ t('login.operatorId') }}</label>
           <input 
             v-model="form.username" 
             type="text" 
@@ -21,7 +24,7 @@
         </div>
         
         <div class="input-group">
-          <label>ACCESS KEY</label>
+          <label>{{ t('login.accessKey') }}</label>
           <input 
             v-model="form.password" 
             type="password" 
@@ -32,14 +35,14 @@
         <div v-if="errorMsg" class="error-banner">{{ errorMsg }}</div>
 
         <button type="submit" class="login-btn" :disabled="loading">
-          <span v-if="!loading">INITIALIZE SYSTEM</span>
-          <span v-else>VERIFYING...</span>
+          <span v-if="!loading">{{ t('login.init') }}</span>
+          <span v-else>{{ t('login.verifying') }}</span>
         </button>
       </form>
 
       <div class="footer-meta">
-        <span>V 2.1.0 STABLE</span>
-        <span>SECURE CONNECTION</span>
+        <span>{{ t('login.version') }}</span>
+        <span>{{ t('login.secure') }}</span>
       </div>
     </div>
   </div>
@@ -48,15 +51,17 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from '@/composables/useI18n'
 
 const router = useRouter()
+const { t, lang, toggleLang } = useI18n()
 const form = reactive({ username: '', password: '' })
 const loading = ref(false)
 const errorMsg = ref('')
 
 const handleLogin = () => {
   if (!form.username || !form.password) {
-    errorMsg.value = "Credentials required"
+    errorMsg.value = t('login.credRequired')
     return
   }
 
@@ -74,7 +79,7 @@ const handleLogin = () => {
       localStorage.setItem('user_role', 'user')
       router.push('/trajectory')
     } else {
-      errorMsg.value = "Invalid ID or Key"
+      errorMsg.value = t('login.invalid')
     }
   }, 800)
 }
@@ -120,7 +125,23 @@ const handleLogin = () => {
 .brand-header {
   text-align: center;
   margin-bottom: 30px;
+  position: relative;
 }
+
+.lang-toggle {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+.lang-toggle:hover { border-color: #3b82f6; color: #3b82f6; }
 
 .logo-circle {
   font-size: 40px;
