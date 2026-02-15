@@ -6,15 +6,18 @@
           <img src="@/assets/logo.png" alt="Logo" class="logo-img" />
         </div>
         <div class="titles">
-          <h1 class="app-name">SWIFTMATE <span class="tag">PRO</span></h1>
-          <span class="sub-name">SDK CONTROL V2.1</span>
+          <h1 class="app-name">NimbleLink <span class="tag">PRO</span></h1>
+          <span class="sub-name">{{ t('layout.sdkControl') }}</span>
         </div>
       </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" @click="toggleTheme" title="Switch Theme">
+        <button class="theme-toggle" @click="toggleTheme" :title="t('layout.themeTitle')">
           <span class="icon">{{ themeMode === 'light' ? '☀️' : '🌙' }}</span>
-          <span class="label">{{ themeMode === 'light' ? 'DAY' : 'NIGHT' }}</span>
+          <span class="label">{{ themeMode === 'light' ? t('layout.themeDay') : t('layout.themeNight') }}</span>
+        </button>
+        <button class="lang-toggle" @click="toggleLang" :title="t('layout.langTitle')">
+          <span class="label">{{ lang === 'en' ? 'EN' : '中文' }}</span>
         </button>
       </div>
     </header>
@@ -26,8 +29,8 @@
         @click.capture="setActive('left')"
       >
         <div class="panel-header">
-          <span class="p-title">INPUT CONFIG</span>
-          <span class="p-status">READY</span>
+          <span class="p-title">{{ t('layout.inputConfig') }}</span>
+          <span class="p-status">{{ t('layout.ready') }}</span>
         </div>
         <div class="panel-body custom-scroll">
           <slot name="left"></slot>
@@ -40,7 +43,7 @@
         @click.capture="setActive('center')"
       >
         <div class="panel-header">
-          <span class="p-title">MAIN VIEWPORT</span>
+          <span class="p-title">{{ t('layout.mainViewport') }}</span>
           <div class="live-dot"></div>
         </div>
         <div class="panel-body no-scroll">
@@ -54,8 +57,8 @@
         @click.capture="setActive('right')"
       >
         <div class="panel-header">
-          <span class="p-title">TELEMETRY</span>
-          <span class="p-status">LOGGING</span>
+          <span class="p-title">{{ t('layout.telemetry') }}</span>
+          <span class="p-status">{{ t('layout.logging') }}</span>
         </div>
         <div class="panel-body custom-scroll">
           <slot name="right"></slot>
@@ -66,12 +69,12 @@
     <footer class="statusbar">
       <div class="sb-section">
         <div class="indicator connected"></div>
-        <span>SERVER: <strong>CONNECTED</strong></span>
+        <span>{{ t('layout.server') }}: <strong>{{ t('layout.connected') }}</strong></span>
       </div>
       <div class="sb-section">
-        <span>LATENCY: <strong>12ms</strong></span>
+        <span>{{ t('layout.latency') }}: <strong>12ms</strong></span>
         <span class="divider">|</span>
-        <span>FPS: <strong>60</strong></span>
+        <span>{{ t('layout.fps') }}: <strong>60</strong></span>
       </div>
     </footer>
   </div>
@@ -79,9 +82,11 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from '@/composables/useI18n'
 
 const themeMode = ref<'light' | 'dark'>('light')
 const activePanel = ref<'left' | 'center' | 'right'>('center') // 默认聚焦中间
+const { t, lang, toggleLang } = useI18n()
 
 const toggleTheme = () => {
   themeMode.value = themeMode.value === 'light' ? 'dark' : 'light'
@@ -154,6 +159,15 @@ const setActive = (panel: 'left' | 'center' | 'right') => {
   cursor: pointer; transition: all 0.2s; font-size: 12px; font-weight: 600;
 }
 .theme-toggle:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+.lang-toggle {
+  display: flex; align-items: center; gap: 6px;
+  background: transparent; border: 1px solid var(--border-color);
+  color: var(--text-primary); padding: 6px 12px; border-radius: 20px;
+  cursor: pointer; transition: all 0.2s; font-size: 12px; font-weight: 600;
+  margin-left: 8px;
+}
+.lang-toggle:hover { border-color: var(--accent-color); color: var(--accent-color); }
 
 /* --- Workspace (弹性布局核心) --- */
 .workspace {
